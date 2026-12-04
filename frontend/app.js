@@ -14,7 +14,7 @@ function esc(s){
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function fmtDate(iso){
-  if(!iso) return '—';
+  if(!iso) return '-';
   try{
     const d = new Date(iso);
     return d.toLocaleString('uk-UA', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
@@ -131,7 +131,7 @@ async function fetchAndStoreMyName(id){
 function renderMyId(){
   const id = getMyId();
   const name = getMyName();
-  document.getElementById('myIdDisplay').textContent = id || '—';
+  document.getElementById('myIdDisplay').textContent = id || '-';
   document.getElementById('myNameDisplay').textContent = name || (id ? 'нік невідомий' : 'не встановлено');
   document.getElementById('myIdInput').value = id;
 }
@@ -372,7 +372,7 @@ document.getElementById('p-deactivate-btn').addEventListener('click', async ()=>
   const id = document.getElementById('p-set-mine').dataset.id;
   const resultEl = document.getElementById('editProfileResult');
   if(!id){ toast('Спочатку відкрийте профіль', 'err'); return; }
-  if(!confirm('Деактивувати цей акаунт? Це м\'яке видалення (is_active=false) — вхід стане неможливим, історія матчів збережеться.')) return;
+  if(!confirm('Деактивувати цей акаунт? Це м\'яке видалення (is_active=false) - вхід стане неможливим, історія матчів збережеться.')) return;
   try{
     const user = await api('/users/' + encodeURIComponent(id) + '?requester_id=' + encodeURIComponent(id), {method:'DELETE'});
     showResult(resultEl, `<div class="ok-msg">Акаунт «${esc(user.username)}» деактивовано (is_active=false).</div>`);
@@ -429,7 +429,7 @@ function fillRatingBox(mode, rating){
   const mpEl = document.getElementById(`p-${mode}-mp`);
   const worldEl = document.getElementById(`p-${mode}-world`);
   if(!rating){
-    mmrEl.textContent = '—';
+    mmrEl.textContent = '-';
     rankEl.className = 'pill rank-unranked';
     rankEl.textContent = 'немає даних';
     wEl.textContent = lEl.textContent = mpEl.textContent = '0';
@@ -660,7 +660,7 @@ document.getElementById('partyMatchForm').addEventListener('submit', async (e)=>
 
 function afterMatchCreated(match, resultEl){
   showResult(resultEl, `
-    <div class="ok-msg" style="margin-bottom:10px;">Матч створено (${esc(match.status)}). Право обирати сторону монети — у гравця з нижчим MMR.</div>
+    <div class="ok-msg" style="margin-bottom:10px;">Матч створено (${esc(match.status)}). Право обирати сторону монети - у гравця з нижчим MMR.</div>
     ${idBoxHtml('ID матчу', match.id)}
   `);
   document.getElementById('open-match-id').value = match.id;
@@ -698,10 +698,10 @@ function renderMatch(match, rounds){
   statusPill.className = 'pill status-' + match.status;
   statusPill.textContent = statusLabel(match.status);
   document.getElementById('m-id').textContent = match.id;
-  document.getElementById('m-side1-mmr').textContent = match.side1_mmr_snapshot ?? '—';
-  document.getElementById('m-side2-mmr').textContent = match.side2_mmr_snapshot ?? '—';
+  document.getElementById('m-side1-mmr').textContent = match.side1_mmr_snapshot ?? '-';
+  document.getElementById('m-side2-mmr').textContent = match.side2_mmr_snapshot ?? '-';
   document.getElementById('m-bestof').textContent = `до ${Math.floor(match.best_of/2)+1} перемог (Bo${match.best_of})`;
-  document.getElementById('m-chooser').textContent = match.coin_chooser_user_id || '—';
+  document.getElementById('m-chooser').textContent = match.coin_chooser_user_id || '-';
   document.getElementById('m-created').textContent = fmtDate(match.created_at);
 
   const side1Box = document.getElementById('side1-box');
@@ -809,7 +809,7 @@ document.getElementById('roundForm').addEventListener('submit', async (e)=>{
     if(round.coin_result === 'tails') coin.classList.add('tails');
 
     setTimeout(()=>{
-      coinResultLabel.innerHTML = `Випало: <b>${round.coin_result==='heads'?'Орел':'Решка'}</b> — перемогла сторона ${round.winner_side}`;
+      coinResultLabel.innerHTML = `Випало: <b>${round.coin_result==='heads'?'Орел':'Решка'}</b> - перемогла сторона ${round.winner_side}`;
     }, 1350);
 
     showResult(resultEl, `
@@ -878,7 +878,7 @@ async function loadLeaderboard(){
     if(!rows.length){
       list.innerHTML = '';
       empty.style.display = 'block';
-      empty.textContent = lbPage > 1 ? 'На цій сторінці нікого немає — спробуйте попередню.' : 'Даних для показу немає';
+      empty.textContent = lbPage > 1 ? 'На цій сторінці нікого немає - спробуйте попередню.' : 'Даних для показу немає';
       return;
     }
     list.innerHTML = rows.map(r => {

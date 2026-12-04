@@ -10,8 +10,6 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      # Офіційний образ Postgres автоматично виконує всі .sql/.sh файли з цієї
-      # теки за алфавітом - але ЛИШЕ при першому старті, коли volume ще порожній.
       - ./sql/dump.sql:/docker-entrypoint-initdb.d/01-dump.sql:ro
       - mmr_pgdata:/var/lib/postgresql/data
     healthcheck:

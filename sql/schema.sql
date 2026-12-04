@@ -1,7 +1,5 @@
 -- ============================================================
--- Схема бази даних: система рейтингів та матчмейкінгу
--- гри "Орел/Решка" (Solo MMR + Party MMR)
--- PostgreSQL 14+
+-- Схема бази даних: система рейтингів та матчмейкінгу гри "Орел/Решка" (Solo MMR + Party MMR)
 -- ============================================================
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto"; -- для gen_random_uuid()
@@ -95,7 +93,7 @@ CREATE TABLE matches (
     finished_at         TIMESTAMPTZ
 );
 
--- Сторони матчу: у Solo — гравець, у Party — команда
+-- Сторони матчу: у Solo - гравець, у Party - команда
 CREATE TABLE match_sides (
     id          BIGSERIAL PRIMARY KEY,
     match_id    UUID NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
@@ -104,7 +102,7 @@ CREATE TABLE match_sides (
     team_id     UUID REFERENCES teams(id),
     UNIQUE (match_id, side),
     CHECK ( (user_id IS NOT NULL AND team_id IS NULL)
-         OR (user_id IS NULL AND team_id IS NOT NULL) )
+        OR (user_id IS NULL AND team_id IS NOT NULL) )
 );
 
 -- ------------------------------------------------------------
@@ -135,7 +133,3 @@ CREATE TABLE rating_history (
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX idx_rating_history_user_mode ON rating_history (user_id, mode, created_at DESC);
-
--- ------------------------------------------------------------
--- Початкові ранги (seed) — див. sql/seed_ranks.sql
--- ------------------------------------------------------------

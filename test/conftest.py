@@ -1,17 +1,5 @@
 """
-Фікстури для тестів.
-
-Тести працюють проти РЕАЛЬНОЇ БД, налаштованої через DATABASE_URL (.env) -
-так само, як і сам застосунок (схема має бути вже застосована: sql/schema.sql
-+ sql/seed_ranks.sql, або одразу sql/dump.sql).
-
-Ізоляція тестів одне від одного забезпечується не окремою тестовою БД,
-а класичним прийомом SQLAlchemy: кожен тест отримує сесію, прив'язану
-до одного connection з відкритою зовнішньою транзакцією + SAVEPOINT.
-Що б тест не зробив (включно з власними session.commit() усередині
-коду застосунку - там, де в match_service.py/crud/*.py викликається
-db.commit()) - усе відкочується в fixture-teardown (transaction.rollback()),
-і реальні дані в БД лишаються незмінними.
+Фікстури для тестів
 """
 
 import pytest
@@ -30,10 +18,6 @@ def db_session():
     from sqlalchemy.orm import sessionmaker
     TestingSessionLocal = sessionmaker(bind=connection)
     session = TestingSessionLocal()
-
-    # Кожен внутрішній db.commit() у коді застосунку насправді закриває лише
-    # SAVEPOINT - одразу після цього відкриваємо новий, щоб транзакція тесту
-    # (зовнішня) лишалась відкритою до явного rollback() у teardown.
     session.begin_nested()
 
     @event.listens_for(session, "after_transaction_end")

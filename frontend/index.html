@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Орел / Решка — MMR &amp; Матчмейкінг</title>
+<title>Орел / Решка - MMR &amp; Матчмейкінг</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
       <div class="coin-logo"></div>
       <div class="brand-text">
         <h1>ОРЕЛ<span> / </span>РЕШКА</h1>
-        <p>MMR та матчмейкінг · Solo 1×1 · Party 3×3</p>
+        <p>MMR та матчмейкінг,  Solo 1x1,  Party 3x3</p>
       </div>
     </div>
     <div class="conn">
@@ -40,7 +40,7 @@
     <div class="myid-left">
       <span class="myid-tag">Мій акаунт</span>
       <span class="myid-name" id="myNameDisplay">не встановлено</span>
-      <code id="myIdDisplay">—</code>
+      <code id="myIdDisplay">-</code>
     </div>
     <div class="myid-actions">
       <button class="btn-mini" id="myIdCopyBtn" type="button">Копіювати ID</button>
@@ -70,7 +70,7 @@
 
         <div id="registerBlock">
           <h2>Реєстрація гравця <span class="chip">POST /users/</span></h2>
-          <p class="desc">Новий гравець одразу отримує стартовий рейтинг 1000 MMR в обох режимах — Solo та Party. Після реєстрації ваш нік і ID автоматично збережуться вище.</p>
+          <p class="desc">Новий гравець одразу отримує стартовий рейтинг 1000 MMR в обох режимах - Solo та Party. Після реєстрації ваш нік і ID автоматично збережуться вище.</p>
           <form id="registerForm">
             <div class="field">
               <label>Ім'я користувача</label>
@@ -90,7 +90,7 @@
 
         <div id="loginBlock" style="display:none;">
           <h2>Вхід в акаунт <span class="chip">POST /users/login</span></h2>
-          <p class="desc">Увійдіть у вже створений акаунт за ніком і паролем — нік та ID збережуться вище.</p>
+          <p class="desc">Увійдіть у вже створений акаунт за ніком і паролем - нік та ID збережуться вище.</p>
           <form id="loginForm">
             <div class="field">
               <label>Ім'я користувача</label>
@@ -123,17 +123,17 @@
 
     <div class="card" id="profileCard" style="display:none;">
       <div class="profile-head">
-        <div class="name" id="p-username">—</div>
+        <div class="name" id="p-username">-</div>
         <span class="pill mode" id="p-role" style="margin-right:6px;">user</span>
         <span class="pill mode" id="p-active">активний</span>
       </div>
-      <div class="kv"><span class="k">Email</span><span class="v" id="p-email">—</span></div>
+      <div class="kv"><span class="k">Email</span><span class="v" id="p-email">-</span></div>
       <div class="kv">
         <span class="k">ID</span>
-        <span class="v" id="p-id">—</span>
+        <span class="v" id="p-id">-</span>
       </div>
-      <div class="kv"><span class="k"></span><button class="btn link" id="p-set-mine" type="button">Це мій акаунт — зберегти як «Мій ID»</button></div>
-      <div class="kv"><span class="k">Зареєстрований</span><span class="v" id="p-created">—</span></div>
+      <div class="kv"><span class="k"></span><button class="btn link" id="p-set-mine" type="button">Це мій акаунт - зберегти як «Мій ID»</button></div>
+      <div class="kv"><span class="k">Зареєстрований</span><span class="v" id="p-created">-</span></div>
 
       <div class="field-row" style="margin-top:16px;">
         <button class="btn secondary wide" id="p-edit-toggle" type="button">Редагувати профіль</button>
@@ -163,10 +163,10 @@
       <div style="height:16px;"></div>
       <div class="rating-grid">
         <div class="rating-box" id="p-solo-box">
-          <div class="mode-label">Solo · 1×1</div>
-          <div class="mmr" id="p-solo-mmr">—</div>
+          <div class="mode-label">Solo  1x1</div>
+          <div class="mmr" id="p-solo-mmr">-</div>
           <div class="mmr-label">MMR</div>
-          <span class="pill rank-unranked" id="p-solo-rank">—</span>
+          <span class="pill rank-unranked" id="p-solo-rank">-</span>
           <div class="wl">
             <span><b id="p-solo-w">0</b> W</span>
             <span><b id="p-solo-l">0</b> L</span>
@@ -175,10 +175,10 @@
           <div class="world" id="p-solo-world"></div>
         </div>
         <div class="rating-box" id="p-party-box">
-          <div class="mode-label">Party · 3×3</div>
-          <div class="mmr" id="p-party-mmr">—</div>
+          <div class="mode-label">Party 3x3</div>
+          <div class="mmr" id="p-party-mmr">-</div>
           <div class="mmr-label">MMR</div>
-          <span class="pill rank-unranked" id="p-party-rank">—</span>
+          <span class="pill rank-unranked" id="p-party-rank">-</span>
           <div class="wl">
             <span><b id="p-party-w">0</b> W</span>
             <span><b id="p-party-l">0</b> L</span>
@@ -201,15 +201,15 @@
           <input type="text" id="team-name" placeholder="Нічна варта" maxlength="64">
         </div>
         <div class="field">
-          <label>Гравець 1 — ID</label>
+          <label>Гравець 1 - ID</label>
           <input type="text" id="team-u1" placeholder="UUID гравця" required>
         </div>
         <div class="field">
-          <label>Гравець 2 — ID</label>
+          <label>Гравець 2 - ID</label>
           <input type="text" id="team-u2" placeholder="UUID гравця" required>
         </div>
         <div class="field">
-          <label>Гравець 3 — ID</label>
+          <label>Гравець 3 - ID</label>
           <input type="text" id="team-u3" placeholder="UUID гравця" required>
         </div>
         <label class="checkline"><input type="checkbox" id="team-permanent"> Постійне паті (не одноразова команда)</label>
@@ -220,7 +220,7 @@
 
     <div class="card">
       <h2>Знайти / редагувати команду <span class="chip">GET, PATCH, DELETE /teams/&#123;id&#125;</span></h2>
-      <p class="desc">Склад команди (гравці) не змінюється після створення — лише назва, статус «постійне паті» або повне видалення (якщо команда ще не грала матчів).</p>
+      <p class="desc">Склад команди (гравці) не змінюється після створення - лише назва, статус «постійне паті» або повне видалення (якщо команда ще не грала матчів).</p>
       <form id="teamLookupForm">
         <div class="field">
           <label>ID команди (UUID)</label>
@@ -231,8 +231,8 @@
       <div class="result" id="teamLookupResult"></div>
 
       <div id="teamEditCard" style="display:none;margin-top:16px;">
-        <div class="kv"><span class="k">ID</span><span class="v" id="te-id">—</span></div>
-        <div class="kv"><span class="k">Учасники</span><span class="v" id="te-members">—</span></div>
+        <div class="kv"><span class="k">ID</span><span class="v" id="te-id">-</span></div>
+        <div class="kv"><span class="k">Учасники</span><span class="v" id="te-members">-</span></div>
         <form id="teamEditForm" style="margin-top:12px;">
           <div class="field">
             <label>Назва команди</label>
@@ -254,11 +254,11 @@
         <h2>Почати матч <span class="chip">POST /matches/solo|party/find</span></h2>
         <p class="desc">Автопошук сам знаходить вільного суперника з найближчим MMR. Право обирати сторону монети (Орел/Решка) автоматично отримує сторона з нижчим MMR.</p>
         <div class="seg" id="matchModeSeg">
-          <button type="button" class="active" data-mode="solo">Solo 1×1</button>
-          <button type="button" data-mode="party">Party 3×3</button>
+          <button type="button" class="active" data-mode="solo">Solo 1x1</button>
+          <button type="button" data-mode="party">Party 3x3</button>
         </div>
         <div class="seg" id="matchPairSeg">
-          <button type="button" class="active" data-pair="auto">🎲 Автопошук</button>
+          <button type="button" class="active" data-pair="auto"> Автопошук</button>
           <button type="button" data-pair="manual">Вручну (2 ID)</button>
         </div>
 
@@ -273,11 +273,11 @@
 
         <form id="soloMatchForm" style="display:none;">
           <div class="field">
-            <label>Гравець 1 — ID</label>
+            <label>Гравець 1 - ID</label>
             <input type="text" id="solo-p1" placeholder="UUID гравця" required>
           </div>
           <div class="field">
-            <label>Гравець 2 — ID</label>
+            <label>Гравець 2 - ID</label>
             <input type="text" id="solo-p2" placeholder="UUID гравця" required>
           </div>
           <button class="btn wide" type="submit">Почати Solo-матч</button>
@@ -294,11 +294,11 @@
 
         <form id="partyMatchForm" style="display:none;">
           <div class="field">
-            <label>Команда 1 — ID</label>
+            <label>Команда 1 - ID</label>
             <input type="text" id="party-t1" placeholder="UUID команди" required>
           </div>
           <div class="field">
-            <label>Команда 2 — ID</label>
+            <label>Команда 2 - ID</label>
             <input type="text" id="party-t2" placeholder="UUID команди" required>
           </div>
           <button class="btn wide" type="submit">Почати Party-матч</button>
@@ -326,25 +326,25 @@
           <span class="pill mode" id="m-mode">SOLO</span>
           <span class="pill status-pending" id="m-status" style="margin-left:6px;">pending</span>
         </div>
-        <div class="mid">ID: <span id="m-id">—</span></div>
+        <div class="mid">ID: <span id="m-id">-</span></div>
       </div>
 
       <div class="sides">
         <div class="side-box" id="side1-box">
           <div class="side-label">Сторона 1</div>
-          <div class="side-mmr" id="m-side1-mmr">—</div>
+          <div class="side-mmr" id="m-side1-mmr">-</div>
         </div>
         <div class="side-vs">VS</div>
         <div class="side-box" id="side2-box">
           <div class="side-label">Сторона 2</div>
-          <div class="side-mmr" id="m-side2-mmr">—</div>
+          <div class="side-mmr" id="m-side2-mmr">-</div>
         </div>
       </div>
 
       <div class="kv"><span class="k">Формат</span><span class="v" id="m-bestof">до 2 перемог (Bo3)</span></div>
-      <div class="kv"><span class="k">Обирає сторону монети</span><span class="v" id="m-chooser">—</span></div>
-      <div class="kv"><span class="k">Створено</span><span class="v" id="m-created">—</span></div>
-      <div class="kv" id="m-finished-row" style="display:none;"><span class="k">Завершено</span><span class="v" id="m-finished">—</span></div>
+      <div class="kv"><span class="k">Обирає сторону монети</span><span class="v" id="m-chooser">-</span></div>
+      <div class="kv"><span class="k">Створено</span><span class="v" id="m-created">-</span></div>
+      <div class="kv" id="m-finished-row" style="display:none;"><span class="k">Завершено</span><span class="v" id="m-finished">-</span></div>
 
       <div class="field-row" id="matchActionsRow" style="margin-top:14px;">
         <button class="btn secondary wide" id="matchCancelBtn" type="button">Скасувати матч <span class="chip">POST /cancel</span></button>
@@ -371,7 +371,7 @@
               <option value="heads">Орел</option>
               <option value="tails">Решка</option>
             </select>
-            <small class="hint">Результат підкидання (Орел/Решка) визначає сервер випадково — жоден гравець не бачить і не контролює його заздалегідь.</small>
+            <small class="hint">Результат підкидання (Орел/Решка) визначає сервер випадково - жоден гравець не бачить і не контролює його заздалегідь.</small>
           </div>
           <button class="btn wide" type="submit" id="roundSubmitBtn">Підкинути монету</button>
         </form>
@@ -412,8 +412,8 @@
         <div class="field" style="max-width:150px;">
           <label>Сортування</label>
           <select id="lb-sort">
-            <option value="desc">MMR ↓ (найкращі)</option>
-            <option value="asc">MMR ↑ (найгірші)</option>
+            <option value="desc">MMR (найкращі)</option>
+            <option value="asc">MMR (найгірші)</option>
           </select>
         </div>
         <div class="field" style="flex:none;">
@@ -428,10 +428,6 @@
       </div>
     </div>
   </div>
-
-  <footer>
-    Легкий клієнт для локального FastAPI-бекенду. Переконайтеся, що backend запущено та в <code>app/main.py</code> додано CORS-мідлвар.
-  </footer>
 </div>
 
 <div class="toast-stack" id="toastStack"></div>

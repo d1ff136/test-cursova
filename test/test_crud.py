@@ -6,8 +6,6 @@
 
 Запуск:
     pytest -v
-Вимагає запущеної та ініціалізованої (sql/dump.sql або schema.sql+seed_ranks.sql) БД,
-на яку вказує DATABASE_URL з .env - так само, як і сам застосунок.
 """
 
 import uuid
