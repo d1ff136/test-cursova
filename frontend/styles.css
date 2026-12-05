@@ -274,7 +274,8 @@ small.hint{display:block;margin-top:5px;font-size:11px;color:var(--text-faint);}
 }
 .match-banner .mid{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-faint);}
 .sides{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 18px;}
-.side-box{flex:1;max-width:160px;text-align:center;padding:14px 10px;border-radius:10px;background:var(--panel-hi);border:1px solid var(--border-soft);}
+.side-box .side-name{font-weight:600;font-size:14px;margin-top:6px;word-break:break-word;}
+.side-box .side-name small{display:block;font-weight:400;font-size:11px;color:var(--text-dim);margin-top:2px;}
 .side-box.winner{border-color:var(--gold-dim);box-shadow:0 0 0 1px var(--gold-dim);}
 .side-box .side-label{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--text-faint);font-family:'Chakra Petch',sans-serif;}
 .side-box .side-mmr{font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;margin-top:4px;}

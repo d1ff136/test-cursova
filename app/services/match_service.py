@@ -19,6 +19,8 @@ from app.models.rating import PlayerRating, RatingHistory
 from app.models.team import Team, TeamMember
 from app.services.elo import calculate_party_delta, calculate_solo_delta
 from app.services.rank_service import resolve_rank
+from app.models.user import User
+from app.schemas.match import MatchOut, PlayerBrief, SideOut
 
 
 def _team_mmr_sum(db: Session, team_id: uuid.UUID, mode: GameMode) -> int:
@@ -372,4 +374,67 @@ def _update_player(db: Session, user_id: uuid.UUID, mode: GameMode, delta: int, 
             mmr_after=mmr_after,
             delta=mmr_after - mmr_before,
         )
+    )
+def build_match_out(db: Session, match: Match) -> MatchOut:
+    """Збирає відповідь по матчу разом з нікнеймами гравців та зміною MMR"""
+    sides_out = []
+    for s in sorted(match.sides, key=lambda x: x.side):
+        mmr_delta = None
+        if match.status == MatchStatus.finished:
+            # Беремо першого гравця сторони (для Solo це сам гравець, для Party - учасник команди)
+            sample_user_id = s.user_id
+            if sample_user_id is None and s.team_id is not None:
+                tm = db.query(TeamMember).filter(TeamMember.team_id == s.team_id).first()
+                sample_user_id = tm.user_id if tm else None
+
+            if sample_user_id is not None:
+                hist = (
+                    db.query(RatingHistory)
+                    .filter(
+                        RatingHistory.match_id == match.id,
+                        RatingHistory.user_id == sample_user_id,
+                    )
+                    .first()
+                )
+                if hist:
+                    mmr_delta = hist.delta
+
+        if s.user_id is not None:
+            u = db.get(User, s.user_id)
+            sides_out.append(SideOut(
+                side=s.side,
+                mmr_delta=mmr_delta,
+                players=[PlayerBrief(id=u.id, username=u.username)],
+            ))
+        else:
+            team = db.get(Team, s.team_id)
+            members = (
+                db.query(User)
+                .join(TeamMember, TeamMember.user_id == User.id)
+                .filter(TeamMember.team_id == s.team_id)
+                .all()
+            )
+            sides_out.append(SideOut(
+                side=s.side,
+                team_id=team.id,
+                team_name=team.name,
+                mmr_delta=mmr_delta,
+                players=[PlayerBrief(id=m.id, username=m.username) for m in members],
+            ))
+
+    chooser = db.get(User, match.coin_chooser_user_id) if match.coin_chooser_user_id else None
+
+    return MatchOut(
+        id=match.id,
+        mode=match.mode,
+        status=match.status,
+        best_of=match.best_of,
+        side1_mmr_snapshot=match.side1_mmr_snapshot,
+        side2_mmr_snapshot=match.side2_mmr_snapshot,
+        coin_chooser_user_id=match.coin_chooser_user_id,
+        coin_chooser_username=chooser.username if chooser else None,
+        winner_side=match.winner_side,
+        created_at=match.created_at,
+        finished_at=match.finished_at,
+        sides=sides_out,
     )

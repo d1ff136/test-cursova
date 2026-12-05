@@ -698,10 +698,36 @@ function renderMatch(match, rounds){
   statusPill.className = 'pill status-' + match.status;
   statusPill.textContent = statusLabel(match.status);
   document.getElementById('m-id').textContent = match.id;
-  document.getElementById('m-side1-mmr').textContent = match.side1_mmr_snapshot ?? '-';
-  document.getElementById('m-side2-mmr').textContent = match.side2_mmr_snapshot ?? '-';
   document.getElementById('m-bestof').textContent = `до ${Math.floor(match.best_of/2)+1} перемог (Bo${match.best_of})`;
-  document.getElementById('m-chooser').textContent = match.coin_chooser_user_id || '-';
+  document.getElementById('m-chooser').textContent = match.coin_chooser_username || match.coin_chooser_user_id || '—';
+
+  [1, 2].forEach(n => {
+    const s = (match.sides || []).find(x => x.side === n);
+    const nameEl = document.getElementById(`m-side${n}-name`);
+    const mmrEl = document.getElementById(`m-side${n}-mmr`);
+    const snap = n === 1 ? match.side1_mmr_snapshot : match.side2_mmr_snapshot;
+
+    if(!s){
+      nameEl.textContent = '—';
+      mmrEl.textContent = snap ?? '-';
+      return;
+    }
+
+    const names = s.players.map(p => esc(p.username)).join(', ');
+    nameEl.innerHTML = s.team_id
+      ? `${esc(s.team_name || 'Команда')}<small>${names}</small>`
+      : names;
+
+    let deltaHtml = '';
+    if(match.status === 'finished' && s.mmr_delta !== null && s.mmr_delta !== undefined){
+      const sign = s.mmr_delta >= 0 ? '+' : '';
+      const color = s.mmr_delta >= 0 ? 'var(--green)' : 'var(--red)';
+      const suffix = match.mode === 'party' ? ' / гравцю' : '';
+      deltaHtml = ` <span style="color:${color}; font-weight:700;">(${sign}${s.mmr_delta}${suffix})</span>`;
+    }
+    mmrEl.innerHTML = `${snap ?? '-'}${deltaHtml}`;
+  });
+
   document.getElementById('m-created').textContent = fmtDate(match.created_at);
 
   const side1Box = document.getElementById('side1-box');
@@ -720,9 +746,16 @@ function renderMatch(match, rounds){
   const finished = match.status === 'finished' || match.status === 'cancelled';
   document.getElementById('roundFormWrap').style.display = finished ? 'none' : 'block';
   const note = document.getElementById('matchFinishedNote');
+
   if(match.status === 'finished'){
     note.style.display = 'block';
-    document.getElementById('matchFinishedText').textContent = `Перемогла сторона ${match.winner_side}. MMR обох сторін перераховано.`;
+    const wSide = (match.sides || []).find(x => x.side === match.winner_side);
+    const lSide = (match.sides || []).find(x => x.side !== match.winner_side);
+    const wName = wSide ? (wSide.team_name || wSide.players.map(p => p.username).join(', ')) : `сторона ${match.winner_side}`;
+    const lName = lSide ? (lSide.team_name || lSide.players.map(p => p.username).join(', ')) : `сторона ${match.winner_side === 1 ? 2 : 1}`;
+    const wDelta = (wSide && wSide.mmr_delta != null) ? ` (${wSide.mmr_delta >= 0 ? '+' : ''}${wSide.mmr_delta} MMR)` : '';
+    const lDelta = (lSide && lSide.mmr_delta != null) ? ` (${lSide.mmr_delta} MMR)` : '';
+    document.getElementById('matchFinishedText').textContent = `Переміг ${wName}${wDelta}, програв ${lName}${lDelta}.`;
   } else {
     note.style.display = 'none';
   }
@@ -824,7 +857,10 @@ document.getElementById('roundForm').addEventListener('submit', async (e)=>{
     setTimeout(()=> renderMatch(match, rounds), 400);
 
     if(match.status === 'finished'){
-      toast('Матч завершено! MMR перераховано.', 'ok');
+      const wSide = (match.sides || []).find(x => x.side === match.winner_side);
+      const deltaStr = (wSide && wSide.mmr_delta != null) ? ` (${wSide.mmr_delta >= 0 ? '+' : ''}${wSide.mmr_delta} MMR)` : '';
+      toast(`Матч завершено! Переможець отримав${deltaStr}.`, 'ok');
+      loadLeaderboard(); // одразу оновлює таблицю лідерів у фоні
     }
   }catch(err){
     coinResultLabel.textContent = 'Оберіть сторону та підкиньте монету';

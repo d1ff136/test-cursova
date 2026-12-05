@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: mmr_password
       POSTGRES_DB: mmr_db
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - ./sql/dump.sql:/docker-entrypoint-initdb.d/01-dump.sql:ro
       - mmr_pgdata:/var/lib/postgresql/data

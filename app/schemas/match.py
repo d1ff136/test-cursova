@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime
-from typing import Optional
+from typing import List, Optional
 
 from pydantic import BaseModel
 
@@ -39,7 +39,7 @@ class RoundResultIn(BaseModel):
     підбір/фіксацію переможця матчу.
     """
 
-    coin_choice: CoinSide       # що обрав гравець з нижчим MMR (Орел/Решка)
+    coin_choice: CoinSide  # що обрав гравець з нижчим MMR (Орел/Решка)
 
 
 class RoundOut(BaseModel):
@@ -53,6 +53,20 @@ class RoundOut(BaseModel):
         from_attributes = True
 
 
+class PlayerBrief(BaseModel):
+    id: uuid.UUID
+    username: str
+
+
+class SideOut(BaseModel):
+    side: int
+    team_id: Optional[uuid.UUID] = None
+    team_name: Optional[str] = None
+    mmr_delta: Optional[int] = None
+    players: List[PlayerBrief]
+
+
+
 class MatchOut(BaseModel):
     id: uuid.UUID
     mode: GameMode
@@ -64,6 +78,8 @@ class MatchOut(BaseModel):
     winner_side: Optional[int]
     created_at: datetime
     finished_at: Optional[datetime]
+    coin_chooser_username: Optional[str] = None
+    sides: List[SideOut] = []
 
     class Config:
         from_attributes = True

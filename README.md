@@ -191,10 +191,7 @@ mmr_project/
 └── .env.example
 ```
 
-## Запуск через Docker Compose (найпростіше)
-
-Не потрібно встановлювати Python, PostgreSQL чи створювати ролі вручну -
-все піднімається однією командою:
+## Запуск через Docker Compose 
 
 ```bash
 docker compose up
